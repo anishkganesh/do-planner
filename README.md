@@ -1,44 +1,28 @@
-# do-planner
+# do.
 
-[Website](https://www.do-here.com) · [Demo video](https://www.youtube.com/watch?v=6HzS09Dr2x4)
+A minimalist planner for tasks, goals and habits that lives in a single HTML file.
 
-A browser-based lifestyle planner for tasks, goals, habits, and personal progress. The complete application lives in a single HTML file and stores its data locally in the browser.
+[Live site](https://www.do-here.com) · [Demo video](https://www.youtube.com/watch?v=6HzS09Dr2x4)
 
-## Overview
+![do. with tasks across the To Do, Active and Completed columns](docs/screenshot.png)
 
-`do.` combines a task manager, goal planner, habit tracker, and dashboard without a backend or build step. It is a local-first prototype: the profile and sharing interfaces operate on records in the same browser, rather than on a hosted account service.
+## What it does
 
-## Features
+- Type a list of tasks and they land on a board: To Do, Active, Completed. Drag to move or reorder.
+- Each task gets a date, a priority and a type, all editable.
+- Set goals by timeframe (for example "Daily: Exercise") and a personal purpose line.
+- Track habit streaks on a monthly calendar and see your progress.
+- Export everything to JSON and import it back.
 
-- Create, edit, prioritize, schedule, complete, and reorder tasks.
-- Organize tasks into active and completed views.
-- Record goals and a personal vision statement.
-- Track habits, streaks, calendar activity, and statistics.
-- Switch between guest and locally stored profiles.
-- Export and import planner data as JSON.
-- Use built-in quotes and local task-processing helpers.
+## How it works
 
-## Architecture
+I wrote do. with no framework, no backend and no build step. The markup, styles and logic are all in `index.html`, and your data is saved in the browser's `localStorage`. That keeps it instant to load and free to host, and it means your tasks never leave your device. The trade-off is that data doesn't sync between browsers; export and import cover that.
 
-`index.html` contains the markup, CSS, application state, and JavaScript event handlers. Data is serialized into `localStorage` for the current browser origin. Export/import provides a manual way to move or back up that data.
+## Stack
 
-The task-processing helpers, including `simulateLLMProcessing`, use local heuristics. They do not call a language-model API. There is no server-side user database, email delivery service, or cross-device synchronization.
+HTML, CSS and plain JavaScript.
 
-## Tech stack
-
-| Layer | Implementation |
-| --- | --- |
-| UI | HTML, CSS, browser JavaScript |
-| Persistence | Browser `localStorage` |
-| Backup | JSON export/import |
-| Hosting | Static hosting; `CNAME` contains custom-domain configuration |
-
-## Project structure
-
-- `index.html` — the complete planner.
-- `CNAME` — custom-domain configuration for static hosting.
-
-## Run locally
+## Run it locally
 
 ```bash
 git clone https://github.com/anishkganesh/do-planner.git
@@ -46,33 +30,13 @@ cd do-planner
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Python is only a convenient static file server; there are no application dependencies to install. Any equivalent static server can be used.
+Open http://localhost:8000. There is nothing to install.
 
-## Configuration and data
+## Notes
 
-No API keys, environment variables, database, or package installation are required. Keep using the same browser origin to access the same stored planner data. A different hostname, port, browser, or device has separate storage.
+- Profiles are local to one browser. They separate planners on a shared computer and are not secure accounts, so don't reuse a real password.
+- Clearing browser storage deletes your data unless you exported it first.
 
-Export a JSON backup before clearing browser storage. Import only backups you intend to use, and review the resulting planner state.
+## License
 
-## Usage
-
-Start as a guest or create a local profile, add tasks, define goals, and check off habits as you complete them. Use the dashboard to review progress and export data when you want a backup.
-
-## Validation
-
-No automated tests or build scripts are included. To check the planner, create and edit tasks, reorder them, record a habit, reload the page, and verify that export/import preserves the intended data.
-
-## Deployment
-
-Publish the root files to a static host such as GitHub Pages. A custom domain additionally needs the host and DNS configured to match `CNAME`. The repository configuration does not establish whether the domain is currently reachable.
-
-## Limitations
-
-- Local profile passwords are stored in browser storage in plaintext. These profiles are unsuitable for sensitive account authentication.
-- The verification interface displays a code locally; it does not send verification email.
-- Sharing is scoped to records in the same browser origin.
-- Clearing local storage removes data unless a backup is available.
-
-## Attribution and license
-
-No standalone license file is included. This README does not grant a new license.
+[MIT](LICENSE)
